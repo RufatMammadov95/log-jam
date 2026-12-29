@@ -1,0 +1,147 @@
+@font-face {
+  font-family: "Vonnes Condensed";
+  src: url("/fonts/22_VonnesTTBoldCond.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Vonnes Extra Condensed";
+  src: url("/fonts/59_VonnesTTExboldCond.ttf") format("truetype");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Vonnes Extra";
+  src: url("/fonts/54_VonnesTTExbold.ttf") format("truetype");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Vonnes Compressed";
+  src: url("/fonts/9_VonnesTTBoldComp.ttf") format("truetype");
+  font-weight: 700;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #171f23;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  color: #d5e4ec;
+  font-family: Arial, sans-serif;
+}
+
+.game-shell {
+  position: relative;
+  width: min(100vw, calc(100vh * 4 / 3));
+}
+
+.stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  background: #a5d8f8 url("/frames/33.png") center / 100% 100% no-repeat;
+  image-rendering: auto;
+  touch-action: none;
+}
+
+#game:focus { outline: none; }
+
+.game-action {
+  position: absolute;
+  display: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.touch-controls { display: none; }
+
+.game-action:focus-visible {
+  display: block;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.game-action.is-visible { display: block; }
+.menu-action { left: 36%; top: 71%; width: 28%; height: 23%; }
+.instructions-action { left: 33%; top: 43%; width: 34%; height: 23%; }
+.restart-action { left: 30%; top: 40%; width: 40%; height: 26%; }
+
+.hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #a9bdc8;
+}
+
+@media (hover: none) and (pointer: coarse) and (max-width: 900px) {
+  .game-shell {
+    width: min(
+      calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+      calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 4 / 3)
+    );
+  }
+
+  .hint { display: none; }
+
+  .touch-controls.is-visible {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    display: block;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .touch-arrow-art {
+    position: absolute;
+    left: 1.875%;
+    top: 50%;
+    width: 96.25%;
+    height: auto;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .touch-pad {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    width: clamp(58px, 16vw, 84px);
+    height: clamp(58px, 16vw, 84px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    transform: translateY(-50%);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .touch-pad-left { left: 1.875%; }
+  .touch-pad-right { right: 1.875%; }
+  .touch-pad.is-pressed { background: rgb(67 128 217 / 18%); }
+}

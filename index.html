@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a4d7f7">
+    <title>Log Jam</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Log Jam game">
+      <div class="stage-frame">
+        <canvas id="game" width="320" height="240" tabindex="0" aria-label="Log Jam. Use the left and right arrow keys to balance."></canvas>
+        <button class="game-action menu-action" id="menu-action" type="button" aria-label="Play"></button>
+        <button class="game-action instructions-action" id="instructions-action" type="button" aria-label="Start game"></button>
+        <button class="game-action restart-action" id="restart-action" type="button" aria-label="Play again"></button>
+        <div class="touch-controls" id="touch-controls" aria-label="Touch balance controls">
+          <img class="touch-arrow-art" src="/shapes/26.svg" alt="">
+          <button class="touch-pad touch-pad-left" id="touch-left" type="button" aria-label="Balance left"></button>
+          <button class="touch-pad touch-pad-right" id="touch-right" type="button" aria-label="Balance right"></button>
+        </div>
+      </div>
+      <p class="hint">Use ← and → to balance. Press ↓ to start.</p>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

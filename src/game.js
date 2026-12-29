@@ -91,7 +91,7 @@ export function updateGame(game, deltaSeconds) {
   if (game.stage !== Stage.PLAYING) return;
 
   game.physicsAccumulator += dt;
-  const fixedStep = 1 / frameRate;
+  const fixedStep = 1 / 30;
   while (game.physicsAccumulator >= fixedStep && game.stage === Stage.PLAYING) {
     game.physicsAccumulator -= fixedStep;
     game.elapsed += fixedStep;

@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const projectRoot = path.resolve(here, "..");
+const projectRoot = here;
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -16,7 +16,13 @@ const types = {
 
 createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
-  const normalized = pathname === "/" ? "/html5-game/index.html" : pathname;
+  const legacyPrefix = "/html5-game";
+  const projectPath = pathname === legacyPrefix || pathname === `${legacyPrefix}/`
+    ? "/"
+    : pathname.startsWith(`${legacyPrefix}/`)
+      ? pathname.slice(legacyPrefix.length)
+      : pathname;
+  const normalized = projectPath === "/" ? "/index.html" : projectPath;
   const route = decodeURIComponent(normalized.endsWith("/") ? `${normalized}index.html` : normalized);
   const file = path.resolve(projectRoot, `.${route}`);
   if (!file.startsWith(projectRoot + path.sep)) {
@@ -33,5 +39,5 @@ createServer(async (request, response) => {
     response.end("Not found");
   }
 }).listen(8765, "127.0.0.1", () => {
-  console.log("Log Jam is ready at http://127.0.0.1:8765/html5-game/");
+  console.log("Log Jam is ready at http://127.0.0.1:8765/");
 });

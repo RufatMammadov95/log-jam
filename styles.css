@@ -1,24 +1,24 @@
 @font-face {
   font-family: "Vonnes Condensed";
-  src: url("/fonts/22_VonnesTTBoldCond.ttf") format("truetype");
+  src: url("./fonts/22_VonnesTTBoldCond.ttf") format("truetype");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "Vonnes Extra Condensed";
-  src: url("/fonts/59_VonnesTTExboldCond.ttf") format("truetype");
+  src: url("./fonts/59_VonnesTTExboldCond.ttf") format("truetype");
   font-weight: 800;
 }
 
 @font-face {
   font-family: "Vonnes Extra";
-  src: url("/fonts/54_VonnesTTExbold.ttf") format("truetype");
+  src: url("./fonts/54_VonnesTTExbold.ttf") format("truetype");
   font-weight: 800;
 }
 
 @font-face {
   font-family: "Vonnes Compressed";
-  src: url("/fonts/9_VonnesTTBoldComp.ttf") format("truetype");
+  src: url("./fonts/9_VonnesTTBoldComp.ttf") format("truetype");
   font-weight: 700;
 }
 
@@ -54,7 +54,7 @@ body {
   width: 100%;
   height: 100%;
   aspect-ratio: 4 / 3;
-  background: #a5d8f8 url("/frames/33.png") center / 100% 100% no-repeat;
+  background: #a5d8f8 url("./frames/33.png") center / 100% 100% no-repeat;
   image-rendering: auto;
   touch-action: none;
 }

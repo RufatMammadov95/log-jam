@@ -7,7 +7,7 @@ export const Stage = Object.freeze({
 });
 
 const BEST_KEY = "log-jam-best-time";
-const frameRate = 60;
+const frameRate = 30;
 
 function readBest() {
   const storedMilliseconds = Number(localStorage.getItem(BEST_KEY));
@@ -18,7 +18,7 @@ export function makeGame() {
   return {
     stage: Stage.MENU,
     speed: 1,
-    gravity: 0.95,
+    gravity: 0.94,
     angle: 0,
     elapsed: 0,
     best: readBest(),
@@ -37,7 +37,7 @@ export function makeGame() {
 export function startCountdown(game) {
   game.stage = Stage.COUNTDOWN;
   game.speed = 1;
-  game.gravity = 0.95;
+  game.gravity = 0.94;
   game.angle = 0;
   game.elapsed = 0;
   game.countdownElapsed = 0;
@@ -91,7 +91,7 @@ export function updateGame(game, deltaSeconds) {
   if (game.stage !== Stage.PLAYING) return;
 
   game.physicsAccumulator += dt;
-  const fixedStep = 1 / 30;
+  const fixedStep = 1 / frameRate;
   while (game.physicsAccumulator >= fixedStep && game.stage === Stage.PLAYING) {
     game.physicsAccumulator -= fixedStep;
     game.elapsed += fixedStep;

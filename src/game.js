@@ -18,7 +18,7 @@ export function makeGame() {
   return {
     stage: Stage.MENU,
     speed: 1,
-    gravity: 0.94,
+    gravity: 0.92,
     angle: 0,
     elapsed: 0,
     best: readBest(),
@@ -37,7 +37,7 @@ export function makeGame() {
 export function startCountdown(game) {
   game.stage = Stage.COUNTDOWN;
   game.speed = 1;
-  game.gravity = 0.94;
+  game.gravity = 0.92;
   game.angle = 0;
   game.elapsed = 0;
   game.countdownElapsed = 0;
